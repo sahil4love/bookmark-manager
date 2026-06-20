@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+:root {
+  --color-paper: #e9e4d8;
+  --color-ink: #1f2a24;
+  --color-sage: #5c7a66;
+  --color-terracotta: #b5482a;
+  --color-card: #f4f0e6;
+  --color-rule: #c9c2af;
+  --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino,
+    serif;
+  --font-mono: "SF Mono", "JetBrains Mono", "Courier New", monospace;
+}
+
+@theme inline {
+  --color-paper: var(--color-paper);
+  --color-ink: var(--color-ink);
+  --color-sage: var(--color-sage);
+  --color-terracotta: var(--color-terracotta);
+  --color-card: var(--color-card);
+  --color-rule: var(--color-rule);
+  --font-serif: var(--font-serif);
+  --font-mono: var(--font-mono);
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+/* Perforated edge on each bookmark card, like a torn index card */
+.card-edge {
+  background-image: radial-gradient(
+    circle,
+    var(--color-paper) 2.5px,
+    transparent 2.6px
+  );
+  background-size: 14px 100%;
+  background-position: -3px 0;
+  height: 6px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
